@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Commonplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Commonplace">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18201C" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="feeds">
+  <header class="bar">
+    <h1>Commonplace</h1>
+    <button class="icon" id="open-library" aria-label="Open library">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM8 4h4v16H8zM13.2 5.2l3.8-1 4 15-3.8 1z"/></svg>
+    </button>
+  </header>
+  <main id="text" class="feed" aria-label="Text feed"></main>
+  <main id="image" class="feed" aria-label="Image feed" hidden></main>
+  <nav class="tabs" aria-label="Feeds">
+    <button data-tab="text" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10.5h16M4 15h16M4 19.5h9"/></svg>Text</button>
+    <button data-tab="image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3.5 17l5-5.5 4 4 2.5-2.5 5.5 5"/><circle cx="15.5" cy="8.7" r="1.5"/></svg>Images</button>
+  </nav>
+</div>
+
+<div id="library" hidden>
+  <header class="bar back">
+    <button class="icon" id="close-library" aria-label="Back to the feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1>Library</h1>
+  </header>
+  <main class="page">
+    <section>
+      <div class="row"><h2>Texts</h2><button class="main" id="add-text">Add text</button></div>
+      <div id="books"></div>
+    </section>
+    <section>
+      <div class="row"><h2>Images</h2><button class="main" id="add-images">Add images</button></div>
+      <div id="thumbs"></div>
+    </section>
+    <section>
+      <div class="row"><h2 class="small">Old posts can return after</h2>
+        <div class="stepper"><button id="less" aria-label="Fewer days">−</button><output id="days"></output><button id="more" aria-label="More days">+</button></div></div>
+    </section>
+    <section>
+      <h2>Library file</h2>
+      <p>One file with all your texts, images and what you have already seen. Use it as a backup, or to move a library you filled on a computer to your phone.</p>
+      <div class="pair"><button class="plain" id="save-lib">Save library file</button><button class="plain" id="load-lib">Open library file</button></div>
+      <p class="quiet" id="space"></p>
+    </section>
+  </main>
+</div>
+
+<dialog id="adder" aria-labelledby="adder-h">
+  <h2 id="adder-h">Add text</h2>
+  <button class="choice" id="pick-files"><b>Choose files</b><span>PDF, EPUB, saved web page, text file, or photos of pages</span></button>
+  <button class="choice" id="pick-paste"><b>Paste text</b><span>For a web page: select all, copy, then paste here</span></button>
+  <label class="field">Language of scans and photos
+    <select id="lang"><option value="eng">English</option><option value="est">Estonian</option><option value="est+eng">Estonian and English</option></select></label>
+  <button class="plain wide" data-close>Cancel</button>
+</dialog>
+
+<dialog id="review" class="full" aria-labelledby="review-h">
+  <header class="bar"><h2 id="review-h">Check and add</h2></header>
+  <div class="page" id="review-body"></div>
+  <footer class="pair"><button class="plain" id="review-no">Cancel</button><button class="main" id="review-yes">Add to library</button></footer>
+</dialog>
+
+<dialog id="sheet" aria-live="polite"></dialog>
+<dialog id="busy"><p id="busy-text" role="status"></p><div class="track"><i></i></div><button class="plain wide" id="busy-stop">Cancel</button></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="files" multiple hidden aria-label="Files">
+<input type="file" id="pictures" accept="image/*" multiple hidden aria-label="Images">
+<script type="module" src="app.js"></script>
+</body>
+</html>
